@@ -152,10 +152,6 @@ body {
 }
 @keyframes intro-line { to { width: 180px; } }
 @keyframes soft-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-@media (prefers-reduced-motion: reduce) {
-  .intro-grid { opacity: 1; }
-  .intro-progress { transform: scaleX(1); }
-}
 
 /* ================= LAYOUT ================= */
 .app { position: relative; z-index: 2; display: flex; align-items: stretch; min-height: 100vh; opacity: 0; }
@@ -518,16 +514,6 @@ body {
   .section-label::after { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
-  .js .reveal { opacity: 1; translate: none; scale: none; filter: none; }
-  .avatar-wrap, .name, .stat-item, .nav-btn, .sidebar-title, .app, .sidebar { opacity: 1; filter: none; transform: none; }
-  .intro-title .ch { opacity: 1; transform: none; filter: none; }
-  .intro-bar::after { transform: scaleX(1); }
-  .intro-bar, .intro-cta { opacity: 1; }
-  .section-label.in::after { transform: scaleX(1); }
-  #rain, .aurora, .spotlight { display: none; }
-}
 </style>
 </head>
 
@@ -711,7 +697,7 @@ const ICONS = {
 };
 
 const GO_ICON = '<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const REDUCED = false; // Keep the original site animations and pointer effects active.
 const FINE = window.matchMedia("(pointer: fine)").matches;
 const CARD_COLORS = { red: "#ef4444", pink: "#ec4899", teal: "#14b8a6", cyan: "#06b6d4", purple: "#8b5cf6", blue: "#3b82f6" };
 
